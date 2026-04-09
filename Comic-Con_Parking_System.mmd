@@ -1,0 +1,79 @@
+erDiagram
+    vehicle_categories {
+        int category_id PK
+        string category_name
+        string description
+    }
+
+    vehicles {
+        int vehicle_id PK
+        int category_id FK
+        string license_plate
+        string owner_name
+        string owner_phone
+        string owner_email
+    }
+
+    parking_zones {
+        int zone_id PK
+        string zone_name
+        string zone_code
+        string description
+    }
+
+    parking_levels {
+        int level_id PK
+        int zone_id FK
+        string level_name
+        int total_spots
+    }
+
+    spot_categories {
+        int spot_category_id PK
+        string category_name
+        string description
+        decimal hourly_rate
+    }
+
+    parking_spots {
+        int spot_id PK
+        int level_id FK
+        int spot_category_id FK
+        string spot_number
+        string availability_status
+    }
+
+    parking_sessions {
+        int session_id PK
+        int vehicle_id FK
+        int spot_id FK
+        datetime entry_time
+        datetime exit_time
+        int total_minutes
+        decimal total_amount
+    }
+
+    parking_tickets {
+        int ticket_id PK
+        int session_id FK
+        string ticket_number
+        datetime issued_at
+    }
+
+    payments {
+        int payment_id PK
+        int session_id FK
+        decimal amount
+        string payment_method
+        string payment_status
+        datetime paid_at
+    }
+
+    vehicle_categories ||--o{ vehicles : "classifies"
+    vehicles ||--o{ parking_sessions : "participates in"
+    parking_zones ||--o{ parking_levels : "contains"
+    parking_levels ||--o{ parking_spots : "contains"
+    spot_categories ||--o{ parking_spots : "categorizes"
+    parking_spots ||--o{ parking_sessions : "hosts"
+    parking_sessions ||--o| parking_tickets : "issues"
+    parking_sessions ||--o| payments : "has"
